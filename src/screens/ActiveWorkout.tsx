@@ -13,6 +13,7 @@ import { applyKey, Keypad, type Field, type Key } from '../components/Keypad';
 import { SetRow } from '../components/SetRow';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { Sheet } from '../components/Sheet';
+import { ExerciseDetail } from './ExerciseDetail';
 
 interface Edit {
   itemId: string;
@@ -29,6 +30,7 @@ type Modal =
   | { kind: 'reorder' }
   | { kind: 'finish' }
   | { kind: 'workoutMenu' }
+  | { kind: 'detail'; exerciseId: string }
   | null;
 
 export function ActiveWorkout({ workout, settings, onFinished }: { workout: Workout; settings: Settings; onFinished: (id: string) => void }) {
@@ -283,6 +285,7 @@ export function ActiveWorkout({ workout, settings, onFinished }: { workout: Work
           settings={settings}
           onClose={() => setModal(null)}
           onReplace={() => setModal({ kind: 'replace', itemId: modal.itemId })}
+          onDetail={(exerciseId) => setModal({ kind: 'detail', exerciseId })}
         />
       )}
       {modal?.kind === 'reorder' && <ReorderSheet workout={workout} exMap={exMap} onClose={() => setModal(null)} />}
@@ -297,6 +300,11 @@ export function ActiveWorkout({ workout, settings, onFinished }: { workout: Work
             onFinished(wid);
           }}
         />
+      )}
+      {modal?.kind === 'detail' && (
+        <div className="overlay-screen">
+          <ExerciseDetail exerciseId={modal.exerciseId} settings={settings} onClose={() => setModal(null)} />
+        </div>
       )}
       {modal?.kind === 'workoutMenu' && (
         <WorkoutMenu workout={workout} onClose={() => setModal(null)} />
@@ -372,8 +380,8 @@ function RestBar({ remaining, total, onAdjust, onSkip }: { remaining: number; to
 }
 
 function ExerciseMenu({
-  workout, itemId, ex, settings, onClose, onReplace,
-}: { workout: Workout; itemId: string; ex?: Exercise; settings: Settings; onClose: () => void; onReplace: () => void }) {
+  workout, itemId, ex, settings, onClose, onReplace, onDetail,
+}: { workout: Workout; itemId: string; ex?: Exercise; settings: Settings; onClose: () => void; onReplace: () => void; onDetail: (id: string) => void }) {
   const idx = workout.items.findIndex((i) => i.id === itemId);
   const it = workout.items[idx];
   if (!it) return null;
@@ -411,6 +419,7 @@ function ExerciseMenu({
         </div>
       </div>
       <div className="menu-list">
+        <button className="menu-item" onClick={() => onDetail(it.exerciseId)}>History and charts</button>
         <button className="menu-item" onClick={onReplace}>Replace exercise</button>
         {idx + 1 < workout.items.length && (
           <button className="menu-item" onClick={async () => { await toggleSupersetWithNext(wid, itemId); onClose(); }}>

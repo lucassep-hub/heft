@@ -276,3 +276,31 @@ body.kp-open .rest-bar { margin-bottom: 6px; height: 52px; }
 .cal-day.today { box-shadow: inset 0 0 0 2px var(--text); }
 .cal-day.sel { outline: 3px solid var(--text); outline-offset: -3px; }
 .field input[type="datetime-local"] { min-height: 52px; }
+
+/* ---------- charts ---------- */
+.overlay-screen { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; }
+.seg.range { margin: 4px 0 12px; }
+.chart-card { background: var(--card); border-radius: 18px; padding: 14px 12px 8px; margin-bottom: 12px; }
+.chart-card .section-title { margin-bottom: 2px; }
+.chart { margin: 0; }
+.chart-readout { display: flex; align-items: baseline; gap: 10px; min-height: 36px; }
+.chart-value { font-size: 30px; line-height: 1.1; }
+.chart-box { width: 100%; user-select: none; -webkit-user-select: none; }
+.chart svg { display: block; overflow: visible; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: 11px; font-family: var(--num); font-weight: 600; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.chart .dot.hot { fill: var(--text); stroke: var(--accent); stroke-width: 3; }
+.chart .crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-empty { padding: 24px 0; text-align: center; }
+.session-row { display: grid; grid-template-columns: 82px 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.session-sets { font-size: 18px; }
+.session-sets .dim { color: var(--dim); }
+.bars { list-style: none; margin: 8px 0 0; padding: 0; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 36px; gap: 10px; align-items: center; min-height: 30px; }
+.bar-label { font-size: 14px; color: var(--muted); }
+.bar-track { position: relative; height: 14px; }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; }
+.bar-prev { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: .55; border-radius: 1px; }
+.bar-val { text-align: right; font-size: 18px; }

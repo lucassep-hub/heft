@@ -7,6 +7,7 @@ import { fmtDuration, workingSetCount, workoutVolume } from '../lib/workout';
 import { fmtVolume } from '../lib/units';
 import { unlockAudio } from '../lib/feedback';
 import { ActiveWorkout } from './ActiveWorkout';
+import { WeeklySets } from '../components/WeeklySets';
 import { RoutineCard, useRoutineGroups } from './Routines';
 import { diffRoutine, newRoutine, saveRoutine, startFromRoutine } from '../data/routines';
 import { useExerciseMap } from '../hooks';
@@ -112,6 +113,8 @@ export function Train({ settings, active }: { settings: Settings; active: Workou
           ))}
         </section>
       )}
+
+      <WeeklySets />
 
       {recent && recent.length > 0 && (
         <section className="section">
