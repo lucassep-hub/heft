@@ -98,8 +98,8 @@ export const setLabels = (sets: WorkoutSet[]): string[] => {
 };
 
 /** Groups consecutive items into blocks; superset members sharing a group id become one block. */
-export const blocks = (items: WorkoutItem[]): WorkoutItem[][] => {
-  const out: WorkoutItem[][] = [];
+export const blocks = <T extends { supersetGroup?: string }>(items: T[]): T[][] => {
+  const out: T[][] = [];
   for (const it of items) {
     const last = out[out.length - 1];
     if (it.supersetGroup && last && last[0].supersetGroup === it.supersetGroup) last.push(it);

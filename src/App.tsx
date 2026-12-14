@@ -6,6 +6,7 @@ import { Train } from './screens/Train';
 import { Library } from './screens/Library';
 import { SettingsScreen } from './screens/Settings';
 import { Placeholder } from './screens/Placeholder';
+import { RoutinesScreen } from './screens/Routines';
 
 export type Tab = 'train' | 'routines' | 'history' | 'exercises' | 'settings';
 
@@ -27,7 +28,7 @@ export default function App() {
     <div className="app">
       <main className="screen">
         {tab === 'train' && <Train settings={settings} active={active} />}
-        {tab === 'routines' && <Placeholder title="Routines" stage={2} />}
+        {tab === 'routines' && <RoutinesScreen settings={settings} hasActive={!!active} onStarted={() => setTab('train')} />}
         {tab === 'history' && <Placeholder title="History" stage={3} />}
         {tab === 'exercises' && <Library />}
         {tab === 'settings' && <SettingsScreen settings={settings} />}
