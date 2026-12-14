@@ -1,7 +1,7 @@
 export type Muscle =
   | 'chest' | 'back' | 'lats' | 'traps' | 'shoulders' | 'rear delts'
   | 'biceps' | 'triceps' | 'forearms' | 'abs' | 'obliques' | 'lower back'
-  | 'quads' | 'hamstrings' | 'glutes' | 'adductors' | 'abductors' | 'calves';
+  | 'quads' | 'hamstrings' | 'glutes' | 'adductors' | 'abductors' | 'calves' | 'other';
 
 export type Equipment =
   | 'barbell' | 'dumbbell' | 'machine' | 'cable' | 'bodyweight'

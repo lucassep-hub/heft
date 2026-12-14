@@ -304,3 +304,28 @@ body.kp-open .rest-bar { margin-bottom: 6px; height: 52px; }
 .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; }
 .bar-prev { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: .55; border-radius: 1px; }
 .bar-val { text-align: right; font-size: 18px; }
+
+/* ---------- settings & plates ---------- */
+.center { text-align: center; }
+.hint.good { color: #7FD1A8; }
+.hint.bad { color: var(--danger); }
+.plate-target { font-size: 30px; height: 56px; }
+.plate-viz { display: flex; align-items: center; justify-content: flex-start; gap: 3px; height: 120px; margin: 10px 0; padding-left: 8px; }
+.bar-sleeve { width: 28px; height: 14px; background: var(--muted); border-radius: 3px; }
+.plate { width: 26px; border-radius: 5px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--num); font-weight: 700; font-size: 13px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.plate-list { text-align: center; font-size: 26px; margin: 4px 0; }
+
+/* ---------- light theme ---------- */
+:root[data-theme='light'] {
+  --bg: #F4F3F0; --card: #FFFFFF; --card-2: #ECEAE6; --line: #DAD7D1;
+  --text: #16171A; --muted: #5E636B; --dim: #8D9199;
+  --accent: #E8571A; --accent-ink: #FFFFFF; --done: #2F7D5B; --done-ink: #FFFFFF;
+  color-scheme: light;
+}
+:root[data-theme='light'] .tabbar, :root[data-theme='light'] .wk-head { background: rgba(244, 243, 240, .94); }
+:root[data-theme='light'] .set-row.done { background: #E3F1EA; }
+:root[data-theme='light'] .set-field.focus { background: #FFF1EA; }
+:root[data-theme='light'] .keypad { background: #E9E7E2; }
+:root[data-theme='light'] .pr-box { background: #FFF6E5; border-color: #F0D9A8; }
+:root[data-theme='light'] .pr-badge, :root[data-theme='light'] .pr-box .card-kicker { color: #8A5A00; }
+:root[data-theme='light'] .pr-badge { background: #FBE8BF; }

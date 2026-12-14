@@ -4,7 +4,7 @@ import { fmtWeight } from '../lib/units';
 import type { Field } from './Keypad';
 
 export function SetRow({
-  set, label, unit, editField, editBuf, highlight, onField, onCheck, onCycleType, onDelete,
+  set, label, unit, editField, editBuf, highlight, onField, onCheck, onCycleType, onDelete, onPlates,
 }: {
   set: WorkoutSet;
   label: string;
@@ -16,8 +16,17 @@ export function SetRow({
   onCheck: () => void;
   onCycleType: () => void;
   onDelete: () => void;
+  onPlates?: () => void;
 }) {
   const [dx, setDx] = useState(0);
+  // press and hold the weight to see plates
+  const hold = useRef<{ t: ReturnType<typeof setTimeout>; fired: boolean } | null>(null);
+  const holdStart = () => {
+    if (!onPlates) return;
+    const h = { fired: false, t: setTimeout(() => { h.fired = true; onPlates(); }, 450) };
+    hold.current = h;
+  };
+  const holdEnd = () => { if (hold.current) clearTimeout(hold.current.t); };
   const start = useRef<{ x: number; y: number; dx: number; lock?: 'x' | 'y' } | null>(null);
 
   const prev = set.prevReps != null
@@ -75,7 +84,12 @@ export function SetRow({
         <div className="set-prev num" aria-label="Last time">{prev}</div>
         <button
           className={`set-field w ${editField === 'weight' ? 'focus' : ''} ${shown('weight') ? '' : 'empty'}`}
-          onClick={() => onField('weight')}
+          onClick={() => { if (hold.current?.fired) { hold.current = null; return; } onField('weight'); }}
+          onPointerDown={holdStart}
+          onPointerUp={holdEnd}
+          onPointerLeave={holdEnd}
+          onPointerCancel={holdEnd}
+          onContextMenu={(e) => e.preventDefault()}
           aria-label="Weight"
         >
           <span className="num">{shown('weight') || ph('weight')}</span>

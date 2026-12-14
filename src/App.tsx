@@ -1,11 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import { useSettings } from './hooks';
 import { Train } from './screens/Train';
 import { Library } from './screens/Library';
 import { SettingsScreen } from './screens/Settings';
-import { Placeholder } from './screens/Placeholder';
 import { RoutinesScreen } from './screens/Routines';
 import { HistoryScreen } from './screens/History';
 
@@ -23,6 +22,10 @@ const LABELS: Record<Tab, string> = { train: 'Train', routines: 'Routines', hist
 export default function App() {
   const [tab, setTab] = useState<Tab>('train');
   const settings = useSettings();
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', settings.theme === 'light' ? '#F4F3F0' : '#0E0F11');
+  }, [settings.theme]);
   const active = useLiveQuery(() => db.workouts.where('status').equals('active').first(), []);
 
   return (

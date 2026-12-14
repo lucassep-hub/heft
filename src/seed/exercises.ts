@@ -129,7 +129,7 @@ export const SEED_EXERCISES: Exercise[] = ROWS.map(([name, primaryMuscle, second
 
 export const MUSCLES: Muscle[] = [
   'chest', 'back', 'lats', 'traps', 'shoulders', 'rear delts', 'biceps', 'triceps', 'forearms',
-  'abs', 'obliques', 'lower back', 'quads', 'hamstrings', 'glutes', 'adductors', 'abductors', 'calves',
+  'abs', 'obliques', 'lower back', 'quads', 'hamstrings', 'glutes', 'adductors', 'abductors', 'calves', 'other',
 ];
 
 export const EQUIPMENT: Equipment[] = [

@@ -14,6 +14,7 @@ import { SetRow } from '../components/SetRow';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { Sheet } from '../components/Sheet';
 import { ExerciseDetail } from './ExerciseDetail';
+import { PlateCalc } from '../components/PlateCalc';
 
 interface Edit {
   itemId: string;
@@ -31,6 +32,7 @@ type Modal =
   | { kind: 'finish' }
   | { kind: 'workoutMenu' }
   | { kind: 'detail'; exerciseId: string }
+  | { kind: 'plates'; weight?: number }
   | null;
 
 export function ActiveWorkout({ workout, settings, onFinished }: { workout: Workout; settings: Settings; onFinished: (id: string) => void }) {
@@ -209,6 +211,7 @@ export function ActiveWorkout({ workout, settings, onFinished }: { workout: Work
                 onCycle={(setId, t) => setSetType(wid, it.id, setId, t)}
                 onDelete={(setId) => { if (edit?.setId === setId) setEdit(null); void removeSet(wid, it.id, setId); }}
                 onAddSet={() => addSet(wid, it.id)}
+                onPlates={(kg) => { setEdit(null); setModal({ kind: 'plates', weight: kg == null ? undefined : Number(fmtWeight(kg, unit)) }); }}
               />
             ))}
           </section>
@@ -301,6 +304,7 @@ export function ActiveWorkout({ workout, settings, onFinished }: { workout: Work
           }}
         />
       )}
+      {modal?.kind === 'plates' && <PlateCalc settings={settings} initial={modal.weight} onClose={() => setModal(null)} />}
       {modal?.kind === 'detail' && (
         <div className="overlay-screen">
           <ExerciseDetail exerciseId={modal.exerciseId} settings={settings} onClose={() => setModal(null)} />
@@ -314,7 +318,7 @@ export function ActiveWorkout({ workout, settings, onFinished }: { workout: Work
 }
 
 function ExerciseCard({
-  item, ex, settings, edit, activeSetId, onMenu, onField, onCheck, onCycle, onDelete, onAddSet,
+  item, ex, settings, edit, activeSetId, onMenu, onField, onCheck, onCycle, onDelete, onAddSet, onPlates,
 }: {
   item: WorkoutItem;
   ex?: Exercise;
@@ -327,6 +331,7 @@ function ExerciseCard({
   onCycle: (setId: string, t: ReturnType<typeof cycleType>) => void;
   onDelete: (setId: string) => void;
   onAddSet: () => void;
+  onPlates: (kg: number | null | undefined) => void;
 }) {
   const labels = setLabels(item.sets);
   const rest = restFor(item, ex, settings);
@@ -355,6 +360,7 @@ function ExerciseCard({
           onCheck={() => onCheck(s.id)}
           onCycleType={() => onCycle(s.id, cycleType(s.type))}
           onDelete={() => onDelete(s.id)}
+          onPlates={() => onPlates(s.weight ?? s.prevWeight)}
         />
       ))}
       <button className="add-set" onClick={onAddSet}>+ Add set</button>
