@@ -1,4 +1,5 @@
 import { db, DEFAULT_SETTINGS } from '../db';
+import { rebuildRecords } from './records';
 import type { Exercise, Settings, Workout, WorkoutItem, WorkoutSet } from '../types';
 import {
   afterComplete, attachPrev, defaultWorkoutName, newId, nextSet, setsFromHistory,
@@ -189,6 +190,22 @@ export const finishWorkout = async (workoutId: string) => {
     w.endedAt = Date.now();
     w.rest = null;
   });
+  const w = await db.workouts.get(workoutId);
+  if (w) await rebuildRecords(w.exerciseIds);
+};
+
+/** Edit a finished workout; records for every exercise it touches (before and after) are rebuilt. */
+export const editDoneWorkout = async (id: string, fn: (w: Workout) => Workout | void) => {
+  const before = await db.workouts.get(id);
+  await mutate(id, fn);
+  const after = await db.workouts.get(id);
+  await rebuildRecords([...(before?.exerciseIds ?? []), ...(after?.exerciseIds ?? [])]);
+};
+
+export const deleteWorkout = async (id: string) => {
+  const w = await db.workouts.get(id);
+  await db.workouts.delete(id);
+  if (w) await rebuildRecords(w.exerciseIds);
 };
 
 export const discardWorkout = (workoutId: string) => db.workouts.delete(workoutId);

@@ -111,6 +111,8 @@ export interface PersonalRecord {
   workoutId: string;
   setId?: string;
   date: number;
+  /** The value this record beat; undefined for a first-ever baseline. */
+  prev?: number;
 }
 
 export type Unit = 'lb' | 'kg';

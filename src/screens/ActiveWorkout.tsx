@@ -179,7 +179,7 @@ export function ActiveWorkout({ workout, settings, onFinished }: { workout: Work
       <header className="wk-head">
         <button className="wk-title" onClick={() => setModal({ kind: 'workoutMenu' })}>
           <span className="wk-name">{workout.name}</span>
-          <span className="wk-sub num">{elapsed} · {doneSets} sets</span>
+          <span className="wk-sub num">{elapsed} · {doneSets} {doneSets === 1 ? "set" : "sets"}</span>
         </button>
         <button className="btn btn-primary btn-sm" onClick={() => setModal({ kind: 'finish' })}>Finish</button>
       </header>

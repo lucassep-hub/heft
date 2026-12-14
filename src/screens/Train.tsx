@@ -11,6 +11,8 @@ import { RoutineCard, useRoutineGroups } from './Routines';
 import { diffRoutine, newRoutine, saveRoutine, startFromRoutine } from '../data/routines';
 import { useExerciseMap } from '../hooks';
 import type { Routine } from '../types';
+import { KIND_LABEL } from '../data/records';
+import { fmtWeight } from '../lib/units';
 
 export function Train({ settings, active }: { settings: Settings; active: Workout | undefined }) {
   const [justFinished, setJustFinished] = useState<string | null>(null);
@@ -23,6 +25,10 @@ export function Train({ settings, active }: { settings: Settings; active: Workou
   const { groups } = useRoutineGroups();
   const exMap = useExerciseMap();
   const routine = useLiveQuery(() => (finished?.routineId ? db.routines.get(finished.routineId) : undefined), [finished?.routineId]);
+  const prs = useLiveQuery(
+    () => (justFinished ? db.records.where('workoutId').equals(justFinished).toArray().then((l) => l.filter((r) => r.prev != null && r.kind !== 'reps')) : []),
+    [justFinished, finished?.status],
+  ) ?? [];
   const [routineHandled, setRoutineHandled] = useState<string | null>(null);
   const [handledMsg, setHandledMsg] = useState('');
   const names = new Map([...exMap].map(([k, v]) => [k, v.name]));
@@ -45,6 +51,19 @@ export function Train({ settings, active }: { settings: Settings; active: Workou
             <div><b className="num">{workingSetCount(finished)}</b><span>Work sets</span></div>
             <div><b className="num">{fmtVolume(workoutVolume(finished), settings.unit)}</b><span>Volume ({settings.unit})</span></div>
           </div>
+          {prs.length > 0 && (
+            <div className="pr-box">
+              <div className="card-kicker">New personal records</div>
+              <ul>
+                {prs.map((p) => (
+                  <li key={p.id}>
+                    <b>{exMap.get(p.exerciseId)?.name}</b>: {KIND_LABEL[p.kind]}{' '}
+                    <span className="num">{p.kind === 'volume' ? fmtVolume(p.value, settings.unit) : fmtWeight(p.value, settings.unit)} {settings.unit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {diff && (
             <div className="routine-diff">
               <div className="card-kicker">Update “{routine!.name}”?</div>
@@ -101,7 +120,7 @@ export function Train({ settings, active }: { settings: Settings; active: Workou
             {recent.map((w) => (
               <li key={w.id} className="recent-row">
                 <span>{w.name}</span>
-                <span className="muted num">{new Date(w.startedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · {workingSetCount(w)} sets</span>
+                <span className="muted num">{new Date(w.startedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · {workingSetCount(w)} {workingSetCount(w) === 1 ? "set" : "sets"}</span>
               </li>
             ))}
           </ul>
